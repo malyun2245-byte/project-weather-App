@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Info - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        🌤 WeatherApp
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1>Weather Status</h1>
+      <p>Instant access to accurate weather data for any location.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="main-card">
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name..."
+          onkeyup="if(event.key === 'Enter') getWeather()">
+        <button class="btn btn-secondary" onclick="getDeviceLocation()" title="Use Current Location">📍</button>
+        <button class="btn" onclick="getWeather()">Search</button>
+      </div>
+
+      <ul id="cityList"></ul>
+
+      <div class="weather-display">
+        <h2 id="cityName">---</h2>
+        <p id="temp" class="temp-large">-- °C</p>
+        <p id="desc" style="font-size: 1.25rem; color: var(--text-light);">--</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="text-align: center;">Popular Cities</h2>
+      <div class="city-grid">
+        <div class="city-card" onclick="searchCity('London')">
+          <h3>London</h3>
+          <p>🇬🇧 UK</p>
+        </div>
+        <div class="city-card" onclick="searchCity('New York')">
+          <h3>New York</h3>
+          <p>🇺🇸 USA</p>
+        </div>
+        <div class="city-card" onclick="searchCity('Tokyo')">
+          <h3>Tokyo</h3>
+          <p>🇯🇵 Japan</p>
+        </div>
+        <div class="city-card" onclick="searchCity('Dubai')">
+          <h3>Dubai</h3>
+          <p>🇦🇪 UAE</p>
+        </div>
+        <div class="city-card" onclick="searchCity('Paris')">
+          <h3>Paris</h3>
+          <p>🇫🇷 France</p>
+        </div>
+        <div class="city-card" onclick="searchCity('Sydney')">
+          <h3>Sydney</h3>
+          <p>🇦🇺 Australia</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="text-align: center;">Why Choose WeatherApp?</h2>
+      <div class="content-grid">
+        <div class="card">
+          <h3>🚀 lightning Fast</h3>
+          <p>Our optimized engines deliver weather updates in milliseconds, so you never have to wait.</p>
+        </div>
+        <div class="card">
+          <h3>🎯 Pinpoint Accuracy</h3>
+          <p>We use a composite of 5 top global weather models to ensure the highest data precision.</p>
+        </div>
+        <div class="card">
+          <h3>📱 Mobile First</h3>
+          <p>Designed to look and feel amazing on every device, from your desktop to your smartphone.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top: 0;">
+      <h2 style="text-align: center;">Daily Weather Tips</h2>
+      <div class="main-card" style="padding: 30px; text-align: left;">
+        <h3 style="color: var(--primary);">☀️ UV Protection</h3>
+        <p>Even on cloudy days, UV levels can be high. Wear sunscreen if the UV index is above 3.</p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+        <h3 style="color: var(--primary);">💧 Stay Hydrated</h3>
+        <p>Humidity affects how heat feels. Drink more water when humidity levels exceed 60%.</p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+        <h3 style="color: var(--primary);">🚗 Driving Safety</h3>
+        <p>Wet roads reduce tire traction by 50%. Slow down during and after rainfall.</p>
+      </div>
+    </div>
+    <div class="section" style="background: #fff; margin: 0 -20px; padding: 60px 20px;">
+      <div class="container">
+        <h2 style="text-align: center;">Trusted by Millions</h2>
+        <div class="content-grid">
+          <div class="card" style="border: none; background: #f9fafb; text-align: left;">
+            <p style="font-style: italic; font-size: 1.1rem;">"The accuracy is unmatched. I rely on WeatherApp for my
+              daily commute and weekend trips. It's simply the best."</p>
+            <div style="margin-top: 15px; font-weight: 600; color: var(--primary);">- Sarah Jenkins, New York</div>
+          </div>
+          <div class="card" style="border: none; background: #f9fafb; text-align: left;">
+            <p style="font-style: italic; font-size: 1.1rem;">"Finally, a weather site that isn't cluttered with ads.
+              Clean, fast, and exactly what I need. Love the mobile view!"</p>
+            <div style="margin-top: 15px; font-weight: 600; color: var(--primary);">- David Chen, San Francisco</div>
+          </div>
+          <div class="card" style="border: none; background: #f9fafb; text-align: left;">
+            <p style="font-style: italic; font-size: 1.1rem;">"As a photographer, lighting and weather are everything.
+              This tool helps me plan my shoots with precision."</p>
+            <div style="margin-top: 15px; font-weight: 600; color: var(--primary);">- Maria Rodriguez, London</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="text-align: center;">Seasonal Insight: Spring 2026</h2>
+      <div class="main-card" style="text-align: left; display: flex; flex-direction: column; gap: 20px;">
+        <div>
+          <h3>🌱 Pollen Forecast</h3>
+          <p>Spring is here, and so are allergies. Our new pollen tracker (coming soon) will help you stay ahead of
+            high-count days.</p>
+        </div>
+        <div>
+          <h3>🧥 Wardrobe Assistant</h3>
+          <p>Temperatures are fluctuating. We recommend dressing in layers this month as mornings remain chilly while
+            afternoons warm up.</p>
+        </div>
+        <div>
+          <h3>⛈️ Storm Safety</h3>
+          <p>Spring storms can appear suddenly. Enable notifications to get alerts about severe thunderstorms in your
+            area.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 WeatherApp Inc. Simplified Design.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
